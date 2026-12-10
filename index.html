@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weatherly</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>Weatherly</h1>
+      <p class="tagline">Live weather for any city</p>
+    </header>
+
+    <section class="card api-card">
+      <h2 class="card-title">API Key</h2>
+      <p class="card-hint">Enter your OpenWeatherMap API key</p>
+      <input type="password" id="apiKey" placeholder="Your OpenWeatherMap API key" />
+      <p class="hint">Get a free key at <a href="https://openweathermap.org/api" target="_blank" rel="noopener noreferrer">OpenWeatherMap</a></p>
+    </section>
+
+    <section class="card search-card">
+      <h2 class="card-title">Search Weather</h2>
+      <form id="weatherForm" novalidate>
+        <div class="field">
+          <label for="city">City</label>
+          <input type="text" id="city" placeholder="e.g. London" required />
+        </div>
+        <div class="field">
+          <label for="country">Country</label>
+          <input type="text" id="country" placeholder="e.g. GB" maxlength="2" required />
+        </div>
+        <button type="submit" id="getWeatherBtn">Get Weather</button>
+      </form>
+    </section>
+
+    <section id="error" class="error hidden" role="alert" aria-live="polite"></section>
+
+    <section id="weather" class="weather hidden">
+      <div class="weather-header">
+        <h2 id="location" class="location"></h2>
+        <p id="condition" class="condition"></p>
+      </div>
+      <div class="weather-body">
+        <div class="temp">
+          <span id="temperature" class="temperature">--</span>
+          <span class="unit">&deg;C</span>
+        </div>
+        <div class="details">
+          <div class="detail">
+            <span class="detail-label">Feels like</span>
+            <span class="detail-value" id="feelsLike">--</span><span class="detail-unit">&deg;C</span>
+          </div>
+          <div class="detail">
+            <span class="detail-label">Humidity</span>
+            <span class="detail-value" id="humidity">--</span><span class="detail-unit">%</span>
+          </div>
+          <div class="detail">
+            <span class="detail-label">Wind</span>
+            <span class="detail-value" id="wind">--</span><span class="detail-unit">m/s</span>
+          </div>
+          <div class="detail">
+            <span class="detail-label">Pressure</span>
+            <span class="detail-value" id="pressure">--</span><span class="detail-unit">hPa</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>Data provided by <a href="https://openweathermap.org/" target="_blank" rel="noopener noreferrer">OpenWeatherMap</a></p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
